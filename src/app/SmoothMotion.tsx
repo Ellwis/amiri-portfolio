@@ -61,6 +61,20 @@ export default function SmoothMotion() {
           );
         });
 
+        gsap.fromTo(".timeline-track",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".experience-list",
+              start: "top 75%",
+              end: "bottom 75%",
+              scrub: 0.6,
+            },
+          }
+        );
+
         gsap.to(".ambient-one", {
           yPercent: 28,
           ease: "none",
