@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import SmoothMotion from './SmoothMotion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone,
   Download, Code2, Server, Database, Cpu, Globe2, BriefcaseBusiness,
-  GraduationCap, ExternalLink, Menu, X, Sparkles, Terminal
+  GraduationCap, ExternalLink, Sparkles, Terminal
 } from 'lucide-react';
 
 const copy = {
@@ -47,7 +46,6 @@ const navIds = ['home','about','experience','skills','projects','contact'];
 const icons = [Server, Code2, Database, Cpu];
 
 export default function Home() {
-  const [menuOpen,setMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const t = copy.en;
   const { scrollYProgress } = useScroll();
@@ -60,12 +58,11 @@ export default function Home() {
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home"><span className="brand-mark">M<span>.</span></span><span>MOHAMMAD AMIRI<small>FULLSTACK ENGINEER</small></span></a>
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          {t.nav.map((label,i)=><a key={navIds[i]} href={`#${navIds[i]}`} onClick={()=>setMenuOpen(false)}>{label}</a>)}
+        <nav className="nav-links">
+          {t.nav.map((label,i)=><a key={navIds[i]} href={`#${navIds[i]}`}>{label}</a>)}
         </nav>
         <div className="top-actions">
           <a className="top-cta" href="#contact">{t.contact}<ArrowUpRight size={15}/></a>
-          <button className="menu-btn" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
         </div>
       </header>
 
