@@ -23,7 +23,7 @@ const copy = {
     jobs: [
       { role:'Java Developer', company:'Behpardakht Mellat Bank', place:'Iran', date:'Jul 2025 — Present', desc:'National Fuel Project', items:['Java 21 · Spring Boot','Microservice architecture','gRPC · MQTT · Spring Batch','IoT terminals · Linux VMs'] },
       { role:'Java Back-End Developer', company:'Research Center of IR', place:'Iran', date:'Jan 2025 — Jul 2025', desc:'Military ERP projects', items:['Java 21 · Spring Data','Keycloak · Spring Security','RabbitMQ','React · Next.js · Redux Toolkit'] },
-      { role:'Java Back-End Developer', company:'Parstamin', place:'Sharjah, UAE', date:'Sep 2023 — Jan 2025', desc:'ERP projects', items:['Java 8 · Spring Framework','Spring Security · AOP · Batch','Hibernate · JasperReports','RabbitMQ'] },
+      { role:'Java Back-End Developer', company:'Parstamin', place:'Tehran, Iran', date:'Sep 2023 — Jan 2025', desc:'ERP projects', items:['Java 8 · Spring Framework','Spring Security · AOP · Batch','Hibernate · JasperReports','RabbitMQ'] },
       { role:'Front-End Developer', company:'Cryptal.global', place:'United Arab Emirates', date:'2020 — 2022', desc:'Crypto and investment platform', items:['TypeScript · Next.js','Material UI','Wagmi · Web3 integrations'] },
     ],
     skillTag:'MY TOOLKIT', skillTitle:'Skills & technologies', skillIntro:'A practical toolkit across backend engineering, frontend development, infrastructure and connected devices.',
