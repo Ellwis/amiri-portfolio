@@ -59,3 +59,24 @@ html.lenis{scroll-behavior:auto!important}
   .timeline-track{transform:scaleY(1)}
   .project-item{transform:none!important}
 }
+
+
+/* Connected project roadmap */
+.roadmap-list{position:relative;padding:8px 0 8px 34px;border:0}
+.roadmap-list:before{content:"";position:absolute;left:11px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,#8b5cf6 0%,#5b8cff 52%,rgba(139,92,246,.18) 100%);box-shadow:0 0 14px rgba(139,92,246,.28)}
+.roadmap-node{position:relative;margin:0 0 18px;padding:27px 24px;border-radius:20px}
+.roadmap-node:last-child{margin-bottom:0}
+.roadmap-node:after{content:"";position:absolute;left:-30px;top:39px;width:13px;height:13px;border-radius:50%;background:#a98aff;border:3px solid #11102a;box-shadow:0 0 0 2px rgba(169,138,255,.55),0 0 18px rgba(169,138,255,.65)}
+.roadmap-node .project-num{display:flex;align-items:flex-start;gap:8px}
+.roadmap-node .project-num i{display:none}
+.roadmap-node .project-client{font:9px 'DM Mono';letter-spacing:.8px;text-transform:uppercase}
+.roadmap-node .tag-row span strong{font-weight:600;color:#d9c9ff}
+@media(max-width:680px){.roadmap-list{padding-left:23px}.roadmap-list:before{left:6px}.roadmap-node{margin-bottom:13px;padding:21px 13px}.roadmap-node:after{left:-23px;top:32px;width:11px;height:11px}}
+
+/* Roadmap route markers: foundation + two connected delivery tracks */
+.roadmap-node:nth-child(2){margin-top:42px}
+.roadmap-node:nth-child(2) .project-info:before,.roadmap-node:nth-child(5) .project-info:before{display:block;margin:0 0 12px;color:#b99aff;font:9px 'DM Mono';letter-spacing:1.5px}
+.roadmap-node:nth-child(2) .project-info:before{content:'01 / APPLICATION UPDATE FLOW'}
+.roadmap-node:nth-child(5){margin-top:52px}
+.roadmap-node:nth-child(5) .project-info:before{content:'02 / POLICY DATA FLOW'}
+@media(max-width:680px){.roadmap-node:nth-child(2){margin-top:28px}.roadmap-node:nth-child(5){margin-top:38px}}
