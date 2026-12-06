@@ -1,0 +1,16 @@
+
+/* Motion polish */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto!important}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.experience-item,.project-item{transition:background .35s,border-color .35s,transform .35s}
+.experience-item:hover,.project-item:hover{transform:translateX(5px)}
+@media(hover:hover) and (pointer:fine){
+  .button-primary,.top-cta,.button-ghost,.contact-email{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background .3s ease}
+  .button-primary:hover,.top-cta:hover,.button-ghost:hover,.contact-email:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.lenis,html.lenis body{scroll-behavior:auto!important}
+  .portrait-frame,.floating-code,.floating-badge{animation:none!important}
+}
