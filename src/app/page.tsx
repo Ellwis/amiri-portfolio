@@ -82,7 +82,7 @@ export default function Home() {
           <motion.div className="portrait-frame" animate={shouldReduceMotion ? undefined : {y:[0,-13,0],rotate:[1.5,2.5,1.5]}} transition={{duration:7,repeat:Infinity,ease:'easeInOut'}}><img src="/images/me.jpg" alt="Mohammad Amiri portrait"/><div className="portrait-overlay"/></motion.div>
           <motion.div className="floating-code" animate={shouldReduceMotion ? undefined : {y:[0,-9,0]}} transition={{duration:5,repeat:Infinity,ease:'easeInOut'}}><div className="terminal-top"><span className="code-dot"/><span>DEVELOPER TERMINAL</span><b>● ● ●</b></div><div className="terminal-command">$ whoami</div><span className="terminal-output">Mohammad Amiri</span><div className="terminal-role">$ role <b>Fullstack Developer</b></div></motion.div>
           <motion.div className="floating-badge" animate={shouldReduceMotion ? undefined : {y:[0,10,0]}} transition={{duration:6,repeat:Infinity,ease:'easeInOut',delay:.4}}><Code2 size={17}/><span>FULLSTACK<br/><b>DEVELOPER</b></span></motion.div>
-          <div className="visual-index">01 <span>/ 05</span></div>
+          <div className="visual-index">06 <span>/ 25 / 2003</span></div>
         </motion.div>
         <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a>
       </section>
