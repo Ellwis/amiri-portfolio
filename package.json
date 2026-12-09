@@ -7,6 +7,7 @@
     "develop": "gatsby develop",
     "dev": "gatsby develop",
     "build": "gatsby build",
+    "start": "gatsby serve --host 0.0.0.0",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "test": "node --test src/lib/*.test.mjs",
