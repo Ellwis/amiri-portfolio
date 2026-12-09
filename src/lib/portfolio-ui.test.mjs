@@ -35,3 +35,12 @@ test('Gatsby defers the 3D scene until after the first paint', () => {
   assert.match(gatsbyPage, /lazy\(\(\) => import\('\.\.\/components\/GalaxyScene'\)\)/);
   assert.match(gatsbyPage, /setVisualsReady\(true\)/);
 });
+
+
+test('cinematic intro provides an explicit entry action and a skip path', () => {
+  assert.match(gatsbyPage, /function CinematicIntro\(/);
+  assert.match(gatsbyPage, /ENTER THE GALAXY/);
+  assert.match(gatsbyPage, /SKIP INTRO/);
+  assert.match(gatsbyPage, /onEnter/);
+  assert.match(gatsbyCss, /\.cinematic-intro/);
+});

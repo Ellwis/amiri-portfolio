@@ -45,6 +45,30 @@ function Preloader() {
   return <AnimatePresence>{visible && <motion.div className="preloader" initial={{ opacity: 1 }} exit={{ opacity: 0, y: '-100%' }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}><div className="preloader-mark"><img src="/images/me.webp" alt="" width="72" height="72" /><i>.</i></div><div className="preloader-line"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0.01 : 0.6 }} /></div><div className="preloader-copy"><span>CALIBRATING THE SHIP</span><span>AMIRI / 001</span></div></motion.div>}</AnimatePresence>;
 }
 
+function CinematicIntro({ onEnter }: { onEnter: () => void }) {
+  const reduce = useReducedMotion();
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(false), reduce ? 450 : 6200);
+    return () => window.clearTimeout(timer);
+  }, [reduce]);
+  const enter = () => { setVisible(false); window.setTimeout(onEnter, reduce ? 0 : 520); };
+  return <AnimatePresence>
+    {visible && <motion.div className="cinematic-intro" role="dialog" aria-modal="true" aria-label="Portfolio cinematic introduction" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.1 : 0.65, ease: [0.76, 0, 0.24, 1] }}>
+      <motion.div className="cinematic-vortex" aria-hidden="true" animate={reduce ? undefined : { rotate: 360, scale: [0.92, 1.08, 0.92] }} transition={{ duration: 28, repeat: Infinity, ease: 'linear' }} />
+      <div className="cinematic-copy">
+        <motion.span className="cinematic-overline" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>DEEP SPACE / HUMAN INGENUITY</motion.span>
+        <motion.p className="cinematic-pretitle" initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0.28em' }} transition={{ delay: 0.55, duration: 1.1 }}>A NEW JOURNEY BEGINS</motion.p>
+        <motion.h2 initial={{ opacity: 0, y: 36, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.9, duration: 1.1, ease: [0.2, 0.75, 0.2, 1] }}>MOHAMMAD <em>AMIRI</em></motion.h2>
+        <motion.span className="cinematic-role" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.55 }}>SOFTWARE ENGINEER · SYSTEMS EXPLORER</motion.span>
+        <motion.button type="button" className="cinematic-enter" onClick={enter} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.05, duration: 0.7 }}>ENTER THE GALAXY <Rocket size={16} /></motion.button>
+      </div>
+      <button type="button" className="cinematic-skip" onClick={enter}>SKIP INTRO <ArrowUpRight size={13} /></button>
+      <motion.div className="cinematic-progress" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0.1 : 6.2, ease: 'linear' }} />
+    </motion.div>}
+  </AnimatePresence>;
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="galaxy-header">
@@ -108,7 +132,7 @@ export default function IndexPage() {
   }, []);
 
   return <main className="galaxy-site">
-    <Suspense fallback={<div className="galaxy-fallback" aria-hidden="true" />}>{visualsReady && <><GalaxyScene /><ScrollExperience /></>}</Suspense><Preloader />
+    <Suspense fallback={<div className="galaxy-fallback" aria-hidden="true" />}>{visualsReady && <><GalaxyScene /><ScrollExperience /></>}</Suspense><Preloader /><CinematicIntro onEnter={() => window.dispatchEvent(new CustomEvent('galaxy:intro-complete'))} />
     <div className="space-grain" aria-hidden="true" /><div className="space-stars" aria-hidden="true">{stars.map((star, i) => <i key={i} style={{ left: `${star.left}%`, top: `${star.top}%`, animationDelay: `${star.delay}s` }} />)}</div>
     <div className="scroll-meter" style={{ transform: `scaleX(${scrollPercent / 100})` }} /><Header />
     <div className="flight-hud" aria-hidden="true"><span>SECTOR 0{Math.min(7, Math.floor(scrollPercent / 14.3) + 1)}</span><i /><span>{scrollPercent.toFixed(0).padStart(2, '0')}% JOURNEY</span></div>
