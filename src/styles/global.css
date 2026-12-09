@@ -196,3 +196,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red-soft);outline-o
 .contact-methods{display:flex;align-items:center;flex-wrap:wrap;gap:14px 34px}
 .contact-methods .contact-email{white-space:nowrap}
 @media(max-width:600px){.contact-methods{align-items:flex-start;flex-direction:column;gap:8px}.contact-methods .contact-email{font-size:clamp(10px,3vw,13px)}}
+
+/* Mobile hero polish: violet availability indicator and no decorative crosshair */
+.signal-pill{border-color:rgba(190,166,255,.28);background:rgba(35,24,58,.42);color:#e2d5ff}
+.signal-dot{background:#b99aff;box-shadow:0 0 10px rgba(185,154,255,.75)}
+@keyframes signal{50%{opacity:.3;box-shadow:0 0 2px #b99aff}}
+@media(max-width:600px){.hero-crosshair{display:none}}
