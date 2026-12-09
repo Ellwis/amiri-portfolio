@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, AudioLines, BriefcaseBusiness, Code2, Database, Github, GraduationCap, Layers3, MapPin, Menu, Phone, Rocket, Server, Terminal, X } from 'lucide-react';
-import GalaxyScene from '../components/GalaxyScene';
-import ScrollExperience from '../components/ScrollExperience';
+const GalaxyScene = lazy(() => import('../components/GalaxyScene'));
+const ScrollExperience = lazy(() => import('../components/ScrollExperience'));
 
 const projects = [
   { id: '01', name: 'Fuel Switch', orbit: 'THE CORE PLANET', description: 'A distributed national fuel-quota platform. Secure token lifecycle, authenticated quota inquiries and high-throughput transaction processing.', stack: ['Java 21', 'Spring Boot', 'Kafka', 'Oracle', 'Redis', 'OAuth2 / JWT'], architecture: 'Microservices', patterns: 'Facade · Strategy · Repository' },
@@ -34,16 +34,16 @@ function Preloader() {
   const [visible, setVisible] = useState(true);
   const reduce = useReducedMotion();
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), reduce ? 80 : 1350);
+    const timer = window.setTimeout(() => setVisible(false), reduce ? 80 : 700);
     return () => window.clearTimeout(timer);
   }, [reduce]);
-  return <AnimatePresence>{visible && <motion.div className="preloader" initial={{ opacity: 1 }} exit={{ opacity: 0, y: '-100%' }} transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}><div className="preloader-mark"><span>M</span><i>.</i></div><div className="preloader-line"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0.01 : 1.05 }} /></div><div className="preloader-copy"><span>CALIBRATING THE SHIP</span><span>AMIRI / 001</span></div></motion.div>}</AnimatePresence>;
+  return <AnimatePresence>{visible && <motion.div className="preloader" initial={{ opacity: 1 }} exit={{ opacity: 0, y: '-100%' }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}><div className="preloader-mark"><img src="/images/me.webp" alt="" width="72" height="72" /><i>.</i></div><div className="preloader-line"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0.01 : 0.6 }} /></div><div className="preloader-copy"><span>CALIBRATING THE SHIP</span><span>AMIRI / 001</span></div></motion.div>}</AnimatePresence>;
 }
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="galaxy-header">
-    <a href="#home" className="brand-lockup" aria-label="Mohammad Amiri home"><span className="brand-symbol">M<span>.</span></span><span className="brand-name">MOHAMMAD AMIRI<small>SOFTWARE ENGINEER / EXPLORER</small></span></a>
+    <a href="#home" className="brand-lockup" aria-label="Mohammad Amiri home"><span className="brand-symbol"><img src="/images/me.webp" alt="" width="40" height="40" /></span><span className="brand-name">MOHAMMAD AMIRI<small>SOFTWARE ENGINEER / EXPLORER</small></span></a>
     <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">{navItems.map(([id, label], index) => <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}><small>0{index + 1}</small>{label}</a>)}</nav>
     <a href="#contact" className="header-comms">ESTABLISH COMMS <ArrowUpRight size={14} /></a>
     <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
@@ -77,7 +77,13 @@ function ProjectExplorer() {
 export default function IndexPage() {
   const [scrollPercent, setScrollPercent] = useState(0);
   const [activeSection, setActiveSection] = useState('home');
+  const [visualsReady, setVisualsReady] = useState(false);
   const stars = useMemo(() => Array.from({ length: 28 }, (_, index) => ({ left: (index * 37) % 100, top: (index * 61) % 100, delay: (index % 9) * 0.7 })), []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisualsReady(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const update = () => {
@@ -97,7 +103,7 @@ export default function IndexPage() {
   }, []);
 
   return <main className="galaxy-site">
-    <GalaxyScene /><ScrollExperience /><Preloader />
+    <Suspense fallback={<div className="galaxy-fallback" aria-hidden="true" />}>{visualsReady && <><GalaxyScene /><ScrollExperience /></>}</Suspense><Preloader />
     <div className="space-grain" aria-hidden="true" /><div className="space-stars" aria-hidden="true">{stars.map((star, i) => <i key={i} style={{ left: `${star.left}%`, top: `${star.top}%`, animationDelay: `${star.delay}s` }} />)}</div>
     <div className="scroll-meter" style={{ transform: `scaleX(${scrollPercent / 100})` }} /><Header />
     <div className="flight-hud" aria-hidden="true"><span>SECTOR 0{Math.min(7, Math.floor(scrollPercent / 14.3) + 1)}</span><i /><span>{scrollPercent.toFixed(0).padStart(2, '0')}% JOURNEY</span></div>
@@ -105,18 +111,18 @@ export default function IndexPage() {
 
     <section id="home" className="journey-section hero-section">
       <div className="hero-copy">
-        <motion.div className="signal-pill" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35 }}><span className="signal-dot" /> AVAILABLE FOR SELECT MISSIONS</motion.div>
-        <motion.p className="hero-eyebrow" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.42 }}>FULLSTACK ENGINEER <i /> TEHRAN, IRAN</motion.p>
-        <h1><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.5, duration: 0.9 }}>I BUILD</motion.span><motion.span className="hero-outline" initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.65, duration: 0.9 }}>DIGITAL</motion.span><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.8, duration: 0.9 }}>UNIVERSES<span className="hero-period">.</span></motion.span></h1>
-        <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}>From resilient backend systems to immersive interfaces. I turn complex engineering into experiences that move people.</motion.p>
-        <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.08 }}><a href="#projects" className="button-launch">EXPLORE THE GALAXY <Rocket size={16} /></a><a href="#contact" className="button-transmit">LET’S CONNECT <ArrowUpRight size={15} /></a></motion.div>
+        <motion.div className="signal-pill" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}><span className="signal-dot" /> AVAILABLE FOR SELECT MISSIONS</motion.div>
+        <motion.p className="hero-eyebrow" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }}>FULLSTACK ENGINEER <i /> TEHRAN, IRAN</motion.p>
+        <h1><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.25, duration: 0.7 }}>I BUILD</motion.span><motion.span className="hero-outline" initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.38, duration: 0.7 }}>DIGITAL</motion.span><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.51, duration: 0.7 }}>UNIVERSES<span className="hero-period">.</span></motion.span></h1>
+        <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.65 }}>From resilient backend systems to immersive interfaces. I turn complex engineering into experiences that move people.</motion.p>
+        <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}><a href="#projects" className="button-launch">EXPLORE THE GALAXY <Rocket size={16} /></a><a href="#contact" className="button-transmit">LET’S CONNECT <ArrowUpRight size={15} /></a></motion.div>
         <div className="hero-coordinates"><span><MapPin size={13} /> 35°46' N / 51°25' E</span><span><Terminal size={13} /> JAVA · REACT · SYSTEMS</span></div>
       </div>
       <div className="hero-orbit-label"><span>01</span><i /> THE AMIRI SYSTEM</div><a href="#about" className="scroll-discovery"><span>SCROLL TO TRAVEL</span><span className="scroll-wheel"><i /></span><ArrowDown size={14} /></a><div className="hero-crosshair" aria-hidden="true">✳</div>
     </section>
 
     <section id="about" className="journey-section content-section"><div className="content-panel about-panel">
-      <SectionKicker number="01">PILOT PROFILE / HUMAN ORIGIN</SectionKicker><div className="about-layout"><div><h2>CURIOUS BY<br /><em>DESIGN.</em></h2><p className="panel-lead">I turn complex problems into clean, dependable software.</p></div><div className="about-detail"><p>Fullstack Developer with around 5 years of programming experience. My work spans enterprise systems, IoT and embedded solutions, and a UAE-based blockchain product. I enjoy owning problems end-to-end: understanding the domain, shaping the architecture and shipping maintainable software.</p><div className="stat-row"><div><strong>05<span>+</span></strong><small>YEARS BUILDING</small></div><div><strong>03</strong><small>YEARS ENTERPRISE & IoT</small></div><div><strong>01<span>+</span></strong><small>YEAR BLOCKCHAIN</small></div></div></div><div className="about-portrait"><img src="/images/me.jpg" alt="Mohammad Amiri" /><span>THE PILOT / M.A.</span></div></div><div className="panel-bottomline"><span>HUMAN / DEVELOPER / PROBLEM SOLVER</span><span>TEHRAN · EARTH</span></div>
+      <SectionKicker number="01">PILOT PROFILE / HUMAN ORIGIN</SectionKicker><div className="about-layout"><div><h2>CURIOUS BY<br /><em>DESIGN.</em></h2><p className="panel-lead">I turn complex problems into clean, dependable software.</p></div><div className="about-detail"><p>Fullstack Developer with around 5 years of programming experience. My work spans enterprise systems, IoT and embedded solutions, and a UAE-based blockchain product. I enjoy owning problems end-to-end: understanding the domain, shaping the architecture and shipping maintainable software.</p><div className="stat-row"><div><strong>05<span>+</span></strong><small>YEARS BUILDING</small></div><div><strong>03</strong><small>YEARS ENTERPRISE & IoT</small></div><div><strong>01<span>+</span></strong><small>YEAR BLOCKCHAIN</small></div></div></div><div className="about-portrait"><img src="/images/me.webp" alt="Mohammad Amiri" loading="lazy" decoding="async" /><span>THE PILOT / M.A.</span></div></div><div className="panel-bottomline"><span>HUMAN / DEVELOPER / PROBLEM SOLVER</span><span>TEHRAN · EARTH</span></div>
     </div></section>
 
     <section id="experience" className="journey-section content-section"><div className="content-panel timeline-panel">
@@ -143,7 +149,7 @@ export default function IndexPage() {
       <a className="contact-email" href="mailto:m.amiri82dev@gmail.com">M.AMIRI82DEV@GMAIL.COM <ArrowUpRight size={20} /></a><a className="contact-email" href="tel:+989109070808"><Phone size={18} /> 0910 907 0808</a><div className="contact-links"><a href="https://github.com/ellwis" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LINKEDIN</a><span><MapPin size={16} /> TEHRAN, IRAN</span></div><div className="contact-signal"><AudioLines size={17} /><span>CHANNEL OPEN</span><i /></div>
     </div></section>
 
-    <footer className="galaxy-footer"><a href="#home" className="footer-mark">M<span>.</span></a><span>© {new Date().getFullYear()} MOHAMMAD AMIRI / BUILT TO EXPLORE</span><a href="#home">BACK TO ORIGIN ↑</a></footer>
+    <footer className="galaxy-footer"><a href="#home" className="footer-mark" aria-label="Back to home"><img src="/images/me.webp" alt="" width="32" height="32" /></a><span>© {new Date().getFullYear()} MOHAMMAD AMIRI / BUILT TO EXPLORE</span><a href="#home">BACK TO ORIGIN ↑</a></footer>
   </main>;
 }
 

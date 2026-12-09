@@ -59,7 +59,7 @@ export default function Home() {
       <motion.div className="scroll-progress" style={{scaleX:progress}} />
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
-        <a className="brand" href="#home"><span className="brand-mark">M<span>.</span></span><span>MOHAMMAD AMIRI<small>FULLSTACK ENGINEER</small></span></a>
+        <a className="brand" href="#home"><span className="brand-mark"><img className="brand-avatar" src="/images/me.webp" alt="" width={40} height={40} /></span><span>MOHAMMAD AMIRI<small>FULLSTACK ENGINEER</small></span></a>
         <nav className="nav-links">
           {t.nav.map((label,i)=><a key={navIds[i]} href={`#${navIds[i]}`}>{label}</a>)}
         </nav>
@@ -79,7 +79,7 @@ export default function Home() {
         </div>
         <motion.div className="hero-visual" initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}} transition={{duration:1,delay:.35}}>
           <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
-          <motion.div className="portrait-frame" animate={shouldReduceMotion ? undefined : {y:[0,-13,0],rotate:[1.5,2.5,1.5]}} transition={{duration:7,repeat:Infinity,ease:'easeInOut'}}><img src="/images/me.jpg" alt="Mohammad Amiri portrait"/><div className="portrait-overlay"/></motion.div>
+          <motion.div className="portrait-frame" animate={shouldReduceMotion ? undefined : {y:[0,-13,0],rotate:[1.5,2.5,1.5]}} transition={{duration:7,repeat:Infinity,ease:'easeInOut'}}><img src="/images/me.webp" alt="Mohammad Amiri portrait" width={640} height={640} fetchPriority="high" decoding="async"/><div className="portrait-overlay"/></motion.div>
           <motion.div className="floating-code" animate={shouldReduceMotion ? undefined : {y:[0,-9,0]}} transition={{duration:5,repeat:Infinity,ease:'easeInOut'}}><div className="terminal-top"><span className="code-dot"/><span>DEVELOPER TERMINAL</span><b>● ● ●</b></div><div className="terminal-command">$ whoami</div><span className="terminal-output">Mohammad Amiri</span><div className="terminal-role">$ role <b>Fullstack Developer</b></div></motion.div>
           <motion.div className="floating-badge" animate={shouldReduceMotion ? undefined : {y:[0,10,0]}} transition={{duration:6,repeat:Infinity,ease:'easeInOut',delay:.4}}><Code2 size={17}/><span>FULLSTACK<br/><b>DEVELOPER</b></span></motion.div>
           <div className="visual-index">06 <span>/ 25 / 2003</span></div>
@@ -116,7 +116,7 @@ export default function Home() {
         <a className="contact-email" href="mailto:m.amiri82dev@gmail.com">m.amiri82dev@gmail.com <ArrowUpRight size={19}/></a>
         <div className="contact-details"><a href="tel:+989109070808"><Phone size={15}/> +98 910 907 0808</a><a href="https://github.com/ellwis" target="_blank" rel="noreferrer"><Github size={15}/> github.com/ellwis</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a></div>
       </section>
-      <footer className="footer section-shell"><a className="brand" href="#home"><span className="brand-mark">M<span>.</span></span></a><span>© {new Date().getFullYear()} Mohammad Amiri. {t.footer}</span><a href="#home">BACK TO TOP ↑</a></footer>
+      <footer className="footer section-shell"><a className="brand" href="#home"><span className="brand-mark"><img className="brand-avatar" src="/images/me.webp" alt="" width={32} height={32} /></span></a><span>© {new Date().getFullYear()} Mohammad Amiri. {t.footer}</span><a href="#home">BACK TO TOP ↑</a></footer>
     </main>
   );
 }
