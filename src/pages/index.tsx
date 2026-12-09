@@ -1,0 +1,157 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, AudioLines, BriefcaseBusiness, Code2, Database, Github, GraduationCap, Layers3, MapPin, Menu, Phone, Rocket, Server, Terminal, X } from 'lucide-react';
+import GalaxyScene from '../components/GalaxyScene';
+import ScrollExperience from '../components/ScrollExperience';
+
+const projects = [
+  { id: '01', name: 'Fuel Switch', orbit: 'THE CORE PLANET', description: 'A distributed national fuel-quota platform. Secure token lifecycle, authenticated quota inquiries and high-throughput transaction processing.', stack: ['Java 21', 'Spring Boot', 'Kafka', 'Oracle', 'Redis', 'OAuth2 / JWT'], architecture: 'Microservices', patterns: 'Facade · Strategy · Repository' },
+  { id: '02', name: 'TMS — Terminal Management', orbit: 'UPDATE CONSTELLATION / 01', description: 'The entry point of the terminal update pipeline. Publishes release packages and rollout assignments to connected station terminals.', stack: ['Java 21', 'Spring Boot', 'Oracle', 'gRPC', 'Protobuf', 'OpenFeign'], architecture: 'Layered Architecture', patterns: 'Facade · Observer · Builder · Repository' },
+  { id: '03', name: 'QMS — Update Coordination', orbit: 'UPDATE CONSTELLATION / 02', description: 'Coordinates update metadata and release packages, connecting application release management with gateway update requests.', stack: ['Java', 'Spring Boot', 'Oracle', 'gRPC', 'Messaging'], architecture: 'Integration & Message Orchestration', patterns: 'Strategy · Observer · Builder · Repository' },
+  { id: '04', name: 'MG — Media Gateway / IoT', orbit: 'UPDATE CONSTELLATION / 03', description: 'An IoT gateway running on petrol-station terminals. Receives update events, downloads packages in chunks, verifies signatures and coordinates connected devices.', stack: ['Java 21', 'Spring Boot', 'MQTT', 'gRPC', 'SQLite', 'mTLS'], architecture: 'Feature-oriented · DDD-inspired', patterns: 'Factory · Strategy · Template Method · Facade · Observer · Proxy' },
+  { id: '05', name: 'PMS — Policy Management', orbit: 'POLICY CONSTELLATION / 01', description: 'Manages policy definitions and versions, validates policy files and notifies the Data Provider when a policy is finalized.', stack: ['Java', 'Spring Boot', 'Oracle', 'REST', 'Spring Security'], architecture: 'Domain-oriented services', patterns: 'Factory · Strategy · Observer' },
+  { id: '06', name: 'DP — Data Provider', orbit: 'POLICY CONSTELLATION / 02', description: 'Receives policy-finalization events from PMS and coordinates policy-file storage and retrieval through File Management.', stack: ['Java 21', 'Spring Boot', 'Oracle', 'Spring Batch', 'gRPC'], architecture: 'Event-driven integration', patterns: 'Facade · Strategy · Repository' },
+  { id: '07', name: 'FMS — File Management', orbit: 'POLICY CONSTELLATION / 03', description: 'Validates uploads, stores objects in MinIO and metadata in Oracle. Handles temporary-to-permanent approval and scheduled cleanup.', stack: ['Java 25', 'Spring Boot', 'Oracle', 'MinIO', 'REST'], architecture: 'Storage service', patterns: 'Strategy · Scheduler · Repository' },
+];
+
+const experience = [
+  { role: 'Java Developer', company: 'Behpardakht Mellat Bank', date: 'Jul 2025 — Present', detail: 'National Fuel Project', tech: 'Java 21 · Spring Boot · Microservices · gRPC · MQTT · Linux' },
+  { role: 'Java Back-End Developer', company: 'Enterprise Software Team', date: 'Jan 2025 — Jul 2025', detail: 'Enterprise ERP projects', tech: 'Java 21 · Spring Data · Keycloak · RabbitMQ · React' },
+  { role: 'Java Back-End Developer', company: 'Parstamin', date: 'Sep 2023 — Jan 2025', detail: 'ERP projects', tech: 'Java 8 · Spring Framework · Hibernate · JasperReports · RabbitMQ' },
+  { role: 'Front-End Developer', company: 'Cryptal.global', date: '2020 — 2022', detail: 'Crypto and investment platform', tech: 'TypeScript · Next.js · Material UI · Web3' },
+];
+
+const skills = [
+  { title: 'Backend Engineering', icon: Server, items: ['Java 8 / 17 / 21', 'Spring Boot & Spring Cloud', 'Spring Security · OAuth2', 'Spring Data · Hibernate', 'AOP · Batch · SOLID', 'REST · gRPC · WebSocket'] },
+  { title: 'Frontend Development', icon: Code2, items: ['TypeScript · JavaScript', 'React · Next.js · Gatsby', 'Redux Toolkit', 'Tailwind CSS · Material UI', 'Responsive UI'] },
+  { title: 'Data & Messaging', icon: Database, items: ['PostgreSQL · Oracle', 'SQL Server · SQLite · Redis', 'RabbitMQ · Kafka', 'MQTT'] },
+  { title: 'Platform & Engineering', icon: Layers3, items: ['Docker · Linux · Bash', 'Git · Agile', 'JUnit · Mockito', 'Prometheus · Grafana', 'Swagger · OpenAPI'] },
+];
+
+const navItems = [['home', 'Origin'], ['about', 'Pilot'], ['experience', 'Timeline'], ['skills', 'Loadout'], ['projects', 'Planets'], ['contact', 'Comms']];
+
+function Preloader() {
+  const [visible, setVisible] = useState(true);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(false), reduce ? 80 : 1350);
+    return () => window.clearTimeout(timer);
+  }, [reduce]);
+  return <AnimatePresence>{visible && <motion.div className="preloader" initial={{ opacity: 1 }} exit={{ opacity: 0, y: '-100%' }} transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}><div className="preloader-mark"><span>M</span><i>.</i></div><div className="preloader-line"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0.01 : 1.05 }} /></div><div className="preloader-copy"><span>CALIBRATING THE SHIP</span><span>AMIRI / 001</span></div></motion.div>}</AnimatePresence>;
+}
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <header className="galaxy-header">
+    <a href="#home" className="brand-lockup" aria-label="Mohammad Amiri home"><span className="brand-symbol">M<span>.</span></span><span className="brand-name">MOHAMMAD AMIRI<small>SOFTWARE ENGINEER / EXPLORER</small></span></a>
+    <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">{navItems.map(([id, label], index) => <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}><small>0{index + 1}</small>{label}</a>)}</nav>
+    <a href="#contact" className="header-comms">ESTABLISH COMMS <ArrowUpRight size={14} /></a>
+    <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
+  </header>;
+}
+
+function SectionKicker({ number, children }: { number: string; children: React.ReactNode }) {
+  return <div className="section-kicker"><span>{number}</span><i />{children}</div>;
+}
+
+function ProjectExplorer() {
+  const [active, setActive] = useState<(typeof projects)[number] | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setActive(null);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [active]);
+  return <>
+    <div className="planet-grid">{projects.map((project, index) => <motion.button type="button" className={`planet-card planet-card-${index + 1}`} key={project.id} onClick={() => setActive(project)} initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ delay: (index % 3) * 0.08, duration: 0.65 }}>
+      <span className="planet-card-orbit"><i /><i /><i /></span><span className="planet-card-index">{project.id} / SECTOR</span><span className="planet-card-title">{project.name}</span><span className="planet-card-type">{project.orbit}</span><span className="planet-card-action">SCAN PLANET <ArrowUpRight size={14} /></span>
+    </motion.button>)}</div>
+    <AnimatePresence>{active && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => event.target === event.currentTarget && setActive(null)}>
+      <motion.article className="planet-modal" role="dialog" aria-modal="true" aria-labelledby="planet-modal-title" initial={{ opacity: 0, y: 30, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: 0.98 }} transition={{ duration: 0.28 }}>
+        <button type="button" className="modal-close" onClick={() => setActive(null)} aria-label="Close project"><X /></button><span className="modal-kicker">DEEP SPACE SCAN / {active.id}</span><h3 id="planet-modal-title">{active.name}</h3><p className="modal-orbit">{active.orbit}</p><p className="modal-description">{active.description}</p><div className="modal-meta"><span>ARCHITECTURE</span><strong>{active.architecture}</strong></div><div className="modal-meta"><span>DESIGN PATTERNS</span><strong>{active.patterns}</strong></div><div className="modal-stack">{active.stack.map((item) => <span key={item}>{item}</span>)}</div>
+      </motion.article>
+    </motion.div>}</AnimatePresence>
+  </>;
+}
+
+export default function IndexPage() {
+  const [scrollPercent, setScrollPercent] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
+  const stars = useMemo(() => Array.from({ length: 28 }, (_, index) => ({ left: (index * 37) % 100, top: (index * 61) % 100, delay: (index % 9) * 0.7 })), []);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPercent(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      let current = 'home';
+      for (const [id] of navItems) {
+        const node = document.getElementById(id);
+        if (node && node.getBoundingClientRect().top <= window.innerHeight * 0.48) current = id;
+      }
+      setActiveSection(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+
+  return <main className="galaxy-site">
+    <GalaxyScene /><ScrollExperience /><Preloader />
+    <div className="space-grain" aria-hidden="true" /><div className="space-stars" aria-hidden="true">{stars.map((star, i) => <i key={i} style={{ left: `${star.left}%`, top: `${star.top}%`, animationDelay: `${star.delay}s` }} />)}</div>
+    <div className="scroll-meter" style={{ transform: `scaleX(${scrollPercent / 100})` }} /><Header />
+    <div className="flight-hud" aria-hidden="true"><span>SECTOR 0{Math.min(7, Math.floor(scrollPercent / 14.3) + 1)}</span><i /><span>{scrollPercent.toFixed(0).padStart(2, '0')}% JOURNEY</span></div>
+    <div className="side-rail" aria-label="Journey sections">{navItems.map(([id, label], index) => <a href={`#${id}`} key={id} className={activeSection === id ? 'active' : ''} aria-label={label}><span>0{index + 1}</span></a>)}</div>
+
+    <section id="home" className="journey-section hero-section">
+      <div className="hero-copy">
+        <motion.div className="signal-pill" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.35 }}><span className="signal-dot" /> AVAILABLE FOR SELECT MISSIONS</motion.div>
+        <motion.p className="hero-eyebrow" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.42 }}>FULLSTACK ENGINEER <i /> TEHRAN, IRAN</motion.p>
+        <h1><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.5, duration: 0.9 }}>I BUILD</motion.span><motion.span className="hero-outline" initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.65, duration: 0.9 }}>DIGITAL</motion.span><motion.span initial={{ opacity: 0, y: 70, rotateX: -45 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 1.8, duration: 0.9 }}>UNIVERSES<span className="hero-period">.</span></motion.span></h1>
+        <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}>From resilient backend systems to immersive interfaces. I turn complex engineering into experiences that move people.</motion.p>
+        <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.08 }}><a href="#projects" className="button-launch">EXPLORE THE GALAXY <Rocket size={16} /></a><a href="#contact" className="button-transmit">LET’S CONNECT <ArrowUpRight size={15} /></a></motion.div>
+        <div className="hero-coordinates"><span><MapPin size={13} /> 35°46' N / 51°25' E</span><span><Terminal size={13} /> JAVA · REACT · SYSTEMS</span></div>
+      </div>
+      <div className="hero-orbit-label"><span>01</span><i /> THE AMIRI SYSTEM</div><a href="#about" className="scroll-discovery"><span>SCROLL TO TRAVEL</span><span className="scroll-wheel"><i /></span><ArrowDown size={14} /></a><div className="hero-crosshair" aria-hidden="true">✳</div>
+    </section>
+
+    <section id="about" className="journey-section content-section"><div className="content-panel about-panel">
+      <SectionKicker number="01">PILOT PROFILE / HUMAN ORIGIN</SectionKicker><div className="about-layout"><div><h2>CURIOUS BY<br /><em>DESIGN.</em></h2><p className="panel-lead">I turn complex problems into clean, dependable software.</p></div><div className="about-detail"><p>Fullstack Developer with around 5 years of programming experience. My work spans enterprise systems, IoT and embedded solutions, and a UAE-based blockchain product. I enjoy owning problems end-to-end: understanding the domain, shaping the architecture and shipping maintainable software.</p><div className="stat-row"><div><strong>05<span>+</span></strong><small>YEARS BUILDING</small></div><div><strong>03</strong><small>YEARS ENTERPRISE & IoT</small></div><div><strong>01<span>+</span></strong><small>YEAR BLOCKCHAIN</small></div></div></div><div className="about-portrait"><img src="/images/me.jpg" alt="Mohammad Amiri" /><span>THE PILOT / M.A.</span></div></div><div className="panel-bottomline"><span>HUMAN / DEVELOPER / PROBLEM SOLVER</span><span>TEHRAN · EARTH</span></div>
+    </div></section>
+
+    <section id="experience" className="journey-section content-section"><div className="content-panel timeline-panel">
+      <SectionKicker number="02">FLIGHT LOG / CAREER TIMELINE</SectionKicker><div className="section-title-row"><h2>MISSIONS<br /><em>COMPLETED.</em></h2><span className="section-aside">2020 — PRESENT<br />4 LOG ENTRIES</span></div>
+      <div className="mission-list">{experience.map((job, index) => <motion.article key={job.company} className="mission-entry" initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ delay: index * 0.08 }}><span className="mission-index">0{index + 1}</span><div className="mission-main"><div className="mission-head"><div><h3>{job.role}</h3><span>{job.company}</span></div><time>{job.date}</time></div><p>{job.detail}</p><small>{job.tech}</small></div><ArrowUpRight size={17} /></motion.article>)}</div>
+    </div></section>
+
+    <section id="skills" className="journey-section content-section"><div className="content-panel skills-panel">
+      <SectionKicker number="03">SHIP LOADOUT / TECHNICAL SKILLS</SectionKicker><div className="section-title-row"><h2>TOOLS OF<br /><em>THE TRADE.</em></h2><span className="section-aside">SYSTEMS ONLINE<br />ALL MODULES READY</span></div>
+      <div className="loadout-grid">{skills.map((group, index) => { const Icon = group.icon; return <motion.article className="loadout-card" key={group.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }}><div className="loadout-top"><Icon size={20} /><span>MODULE / 0{index + 1}</span></div><h3>{group.title}</h3><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></motion.article>; })}</div>
+    </div></section>
+
+    <section id="projects" className="journey-section content-section projects-section"><div className="content-panel projects-panel">
+      <SectionKicker number="04">STAR MAP / SELECTED PROJECTS</SectionKicker><div className="section-title-row"><h2>MY LITTLE<br /><em>UNIVERSE.</em></h2><span className="section-aside">7 DISCOVERABLE WORLDS<br />SELECT A PLANET TO SCAN</span></div>
+      <p className="projects-intro">Each planet represents a system I helped design or build. Explore the constellations and inspect the engineering behind them.</p><ProjectExplorer /><div className="constellation-legend"><span><i className="legend-dot red" /> APPLICATION UPDATE FLOW</span><span><i className="legend-dot violet" /> POLICY DATA FLOW</span><span>CLICK A WORLD TO INSPECT</span></div>
+    </div></section>
+
+    <section id="education" className="journey-section content-section"><div className="content-panel education-panel">
+      <SectionKicker number="05">ORIGIN STORY / EDUCATION</SectionKicker><div className="education-symbol"><GraduationCap size={44} strokeWidth={1.2} /></div><h2>ALWAYS<br /><em>LEARNING.</em></h2><div className="education-detail"><span>ACADEMIC RECORD / 001</span><h3>Bachelor of Computer Engineering</h3><p>Software Engineering · Tehran, Iran</p><time>2022 — PRESENT</time></div>
+    </div></section>
+
+    <section id="contact" className="journey-section content-section contact-section"><div className="contact-panel">
+      <SectionKicker number="06">OPEN CHANNEL / CONTACT</SectionKicker><span className="contact-overline">HAVE A MISSION IN MIND?</span><h2>LET’S BUILD<br /><em>WHAT’S NEXT.</em></h2><p>Have a challenging product, a complex system or an idea worth exploring? Send a signal. I’m listening.</p>
+      <a className="contact-email" href="mailto:m.amiri82dev@gmail.com">M.AMIRI82DEV@GMAIL.COM <ArrowUpRight size={20} /></a><a className="contact-email" href="tel:+989109070808"><Phone size={18} /> 0910 907 0808</a><div className="contact-links"><a href="https://github.com/ellwis" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LINKEDIN</a><span><MapPin size={16} /> TEHRAN, IRAN</span></div><div className="contact-signal"><AudioLines size={17} /><span>CHANNEL OPEN</span><i /></div>
+    </div></section>
+
+    <footer className="galaxy-footer"><a href="#home" className="footer-mark">M<span>.</span></a><span>© {new Date().getFullYear()} MOHAMMAD AMIRI / BUILT TO EXPLORE</span><a href="#home">BACK TO ORIGIN ↑</a></footer>
+  </main>;
+}
+
+export function Head() {
+  return <>
+    <title>Mohammad Amiri — Software Engineer</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="description" content="Explore Mohammad Amiri's work in Java, Spring Boot, React, distributed systems and IoT through an immersive 3D galaxy." />
+    <meta name="theme-color" content="#03030a" />
+  </>;
+}

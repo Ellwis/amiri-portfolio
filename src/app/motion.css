@@ -160,3 +160,41 @@ body{background:#080808;color:#f5f5f5}
 @media (min-width: 681px) {
   .floating-code { top: 80px; right: -20px; }
 }
+
+/* Cinematic scroll system */
+.word-reveal{display:inline-block;will-change:transform,opacity}
+.about-grid h2{perspective:900px}
+.experience-item{transform-style:preserve-3d;will-change:transform,opacity}
+.skill-grid{perspective:1200px}
+.skill-card{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity}
+.education-card{transform-style:preserve-3d;will-change:transform,opacity}
+.contact-section h2{will-change:transform,opacity,clip-path}
+
+@media(min-width:900px){
+  .projects-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:visible;padding-top:90px;padding-bottom:70px;perspective:1400px}
+  .projects-section .section-heading{width:100%;flex-shrink:0;margin-bottom:32px}
+  .projects-section .roadmap-list{display:flex;align-items:stretch;gap:22px;width:max-content;max-width:none;border:0;padding:14px 0 28px;position:relative}
+  .projects-section .roadmap-list:before{display:none}
+  .projects-section .roadmap-node{flex:0 0 min(68vw,760px);width:min(68vw,760px);min-height:390px;padding:34px 30px;border:1px solid rgba(255,23,68,.24);border-radius:20px;align-items:start;overflow:hidden;transform-style:preserve-3d;will-change:transform,opacity;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+  .projects-section .roadmap-node:after{display:none}
+  .projects-section .roadmap-node .project-info{align-self:center}
+  .projects-section .roadmap-node .project-info h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12}
+  .projects-section .roadmap-node .project-info p{font-size:14px;line-height:1.9;max-width:560px}
+  .projects-section .roadmap-node .tag-row{margin-top:22px}
+}
+
+.cursor-orb{position:fixed;z-index:9999;top:0;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:1px solid rgba(255,90,120,.95);border-radius:50%;background:rgba(255,23,68,.12);box-shadow:0 0 22px rgba(255,23,68,.28);pointer-events:none;opacity:0;transition:width .25s ease,height .25s ease,margin .25s ease,background .25s ease,opacity .25s ease;mix-blend-mode:screen}
+@media(hover:hover) and (pointer:fine){body:hover .cursor-orb{opacity:1}.cursor-orb.is-hovering{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(255,23,68,.2);border-color:#ff1744}}
+
+@media(max-width:899px){
+  .projects-section{min-height:0;display:block}
+  .projects-section .roadmap-list{display:block;width:auto;max-width:100%}
+  .projects-section .roadmap-node{width:auto;min-height:0;flex:auto;padding:30px 0;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .projects-section{min-height:0;display:block}
+  .projects-section .roadmap-list{display:block;width:auto}
+  .projects-section .roadmap-node{width:auto;min-height:0}
+  .cursor-orb{display:none!important}
+  .word-reveal,.experience-item,.skill-card,.education-card,.contact-section h2{will-change:auto}
+}
