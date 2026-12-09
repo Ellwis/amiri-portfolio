@@ -12,6 +12,11 @@ const projects = [
   { id: '05', name: 'PMS — Policy Management', orbit: 'POLICY CONSTELLATION / 01', description: 'Manages policy definitions and versions, validates policy files and notifies the Data Provider when a policy is finalized.', stack: ['Java', 'Spring Boot', 'Oracle', 'REST', 'Spring Security'], architecture: 'Domain-oriented services', patterns: 'Factory · Strategy · Observer' },
   { id: '06', name: 'DP — Data Provider', orbit: 'POLICY CONSTELLATION / 02', description: 'Receives policy-finalization events from PMS and coordinates policy-file storage and retrieval through File Management.', stack: ['Java 21', 'Spring Boot', 'Oracle', 'Spring Batch', 'gRPC'], architecture: 'Event-driven integration', patterns: 'Facade · Strategy · Repository' },
   { id: '07', name: 'FMS — File Management', orbit: 'POLICY CONSTELLATION / 03', description: 'Validates uploads, stores objects in MinIO and metadata in Oracle. Handles temporary-to-permanent approval and scheduled cleanup.', stack: ['Java 25', 'Spring Boot', 'Oracle', 'MinIO', 'REST'], architecture: 'Storage service', patterns: 'Strategy · Scheduler · Repository' },
+  { id: '08', name: 'Housing Cooperative', orbit: 'ENTERPRISE SYSTEMS / 01', description: 'A real-estate and land management platform for handling property transactions, ownership transfers and shareholder equity records.', stack: [], architecture: 'Enterprise Management System', patterns: 'Not specified' },
+  { id: '09', name: 'Pleaser', orbit: 'ENTERPRISE SYSTEMS / 02', description: 'A digital welfare-goods platform that manages employee requests, item registration and multi-level approvals for transparent allocation.', stack: [], architecture: 'Workflow Management System', patterns: 'Not specified' },
+  { id: '10', name: 'Encouragement and Punishment', orbit: 'ENTERPRISE SYSTEMS / 03', description: 'A hierarchical performance and conduct management platform that tracks reported cases, evaluates them by organizational role and authority, and manages final approvals.', stack: [], architecture: 'Hierarchical Workflow System', patterns: 'Not specified' },
+  { id: '11', name: 'Cryptal.global', orbit: 'FRONT-END SYSTEMS / 01', description: 'A cryptocurrency and investment platform focused on responsive user experiences and clear financial data presentation.', stack: ['TypeScript', 'Next.js', 'React', 'Material UI', 'Web3'], architecture: 'Front-end Application', patterns: 'Component-based UI' },
+  { id: '12', name: 'Adrina Laundry', orbit: 'FULL-STACK SYSTEMS / 01', description: 'A full-stack laundry service platform for managing customer accounts, service requests and order workflows.', stack: ['Next.js 16', 'React 19', 'Prisma', 'PostgreSQL', 'SQLite', 'Docker'], architecture: 'Full-stack Application', patterns: 'Layered Architecture · Repository' },
 ];
 
 const experience = [
@@ -136,7 +141,7 @@ export default function IndexPage() {
     </div></section>
 
     <section id="projects" className="journey-section content-section projects-section"><div className="content-panel projects-panel">
-      <SectionKicker number="04">STAR MAP / SELECTED PROJECTS</SectionKicker><div className="section-title-row"><h2>MY LITTLE<br /><em>UNIVERSE.</em></h2><span className="section-aside">7 DISCOVERABLE WORLDS<br />SELECT A PLANET TO SCAN</span></div>
+      <SectionKicker number="04">STAR MAP / SELECTED PROJECTS</SectionKicker><div className="section-title-row"><h2>MY LITTLE<br /><em>UNIVERSE.</em></h2><span className="section-aside">12 DISCOVERABLE WORLDS<br />SELECT A PLANET TO SCAN</span></div>
       <p className="projects-intro">Each planet represents a system I helped design or build. Explore the constellations and inspect the engineering behind them.</p><ProjectExplorer /><div className="constellation-legend"><span><i className="legend-dot red" /> APPLICATION UPDATE FLOW</span><span><i className="legend-dot violet" /> POLICY DATA FLOW</span><span>CLICK A WORLD TO INSPECT</span></div>
     </div></section>
 
