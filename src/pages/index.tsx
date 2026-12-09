@@ -146,7 +146,7 @@ export default function IndexPage() {
 
     <section id="contact" className="journey-section content-section contact-section"><div className="contact-panel">
       <SectionKicker number="06">OPEN CHANNEL / CONTACT</SectionKicker><span className="contact-overline">HAVE A MISSION IN MIND?</span><h2>LET’S BUILD<br /><em>WHAT’S NEXT.</em></h2><p>Have a challenging product, a complex system or an idea worth exploring? Send a signal. I’m listening.</p>
-      <a className="contact-email" href="mailto:m.amiri82dev@gmail.com">M.AMIRI82DEV@GMAIL.COM <ArrowUpRight size={20} /></a><a className="contact-email" href="tel:+989109070808"><Phone size={18} /> 0910 907 0808</a><div className="contact-links"><a href="https://github.com/ellwis" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LINKEDIN</a><span><MapPin size={16} /> TEHRAN, IRAN</span></div><div className="contact-signal"><AudioLines size={17} /><span>CHANNEL OPEN</span><i /></div>
+      <div className="contact-methods"><a className="contact-email" href="mailto:m.amiri82dev@gmail.com">M.AMIRI82DEV@GMAIL.COM <ArrowUpRight size={20} /></a><a className="contact-email" href="tel:+989109070808"><Phone size={18} /> 0910 907 0808</a></div><div className="contact-links"><a href="https://github.com/ellwis" target="_blank" rel="noreferrer"><Github size={16} /> GITHUB</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LINKEDIN</a><span><MapPin size={16} /> TEHRAN, IRAN</span></div><div className="contact-signal"><AudioLines size={17} /><span>CHANNEL OPEN</span><i /></div>
     </div></section>
 
     <footer className="galaxy-footer"><a href="#home" className="footer-mark" aria-label="Back to home"><img src="/images/me.webp" alt="" width="32" height="32" /></a><span>© {new Date().getFullYear()} MOHAMMAD AMIRI / BUILT TO EXPLORE</span><a href="#home">BACK TO ORIGIN ↑</a></footer>
@@ -154,10 +154,42 @@ export default function IndexPage() {
 }
 
 export function Head() {
+  const title = 'Amiri Web | Mohammad Amiri – Full-Stack Developer';
+  const description = 'Mohammad Amiri is a Full-Stack Developer specializing in Java, Spring Boot, React, distributed systems and IoT.';
+  const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Mohammad Amiri',
+    url: 'https://amiriweb3.ir/en/',
+    jobTitle: 'Full-Stack Developer',
+    knowsAbout: ['Java', 'Spring Boot', 'React', 'TypeScript', 'Distributed Systems', 'IoT'],
+    sameAs: ['https://github.com/ellwis'],
+  };
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Amiri Web',
+    url: 'https://amiriweb3.ir/en/',
+    inLanguage: 'en',
+  };
   return <>
-    <title>Mohammad Amiri — Software Engineer</title>
+    <html lang="en" />
+    <title>{title}</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <meta name="description" content="Explore Mohammad Amiri's work in Java, Spring Boot, React, distributed systems and IoT through an immersive 3D galaxy." />
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://amiriweb3.ir/en/" />
+    <link rel="alternate" hrefLang="en" href="https://amiriweb3.ir/en/" />
+    <link rel="alternate" hrefLang="x-default" href="https://amiriweb3.ir/en/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://amiriweb3.ir/en/" />
+    <meta property="og:image" content="https://amiriweb3.ir/images/me.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json">{JSON.stringify([personSchema, websiteSchema])}</script>
     <meta name="theme-color" content="#03030a" />
   </>;
 }

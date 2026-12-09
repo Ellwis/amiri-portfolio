@@ -191,3 +191,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red-soft);outline-o
 .mission-entry{border-radius:14px;padding-inline:12px}
 .mission-entry:hover{padding-inline:18px}
 @media(max-width:760px){.content-panel,.contact-panel{border-radius:22px}.loadout-card,.planet-card{border-radius:18px}.mission-entry{padding-inline:9px}}
+
+/* Keep email and phone aligned as one contact row */
+.contact-methods{display:flex;align-items:center;flex-wrap:wrap;gap:14px 34px}
+.contact-methods .contact-email{white-space:nowrap}
+@media(max-width:600px){.contact-methods{align-items:flex-start;flex-direction:column;gap:8px}.contact-methods .contact-email{font-size:clamp(10px,3vw,13px)}}
