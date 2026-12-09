@@ -178,3 +178,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red-soft);outline-o
 
 .planet-world-label{display:block;padding:5px 8px;border:1px solid rgba(255,255,255,.18);background:rgba(5,5,14,.68);color:#e7dfea;font:8px var(--mono);letter-spacing:1.6px;white-space:nowrap;backdrop-filter:blur(8px);text-shadow:0 0 12px rgba(255,36,77,.55)}
 @media(max-width:760px){.planet-world-label{font-size:7px;padding:4px 6px}}
+
+/* Softer surfaces: rounded glass panels, cards and controls */
+.content-panel,.contact-panel{border-radius:28px;overflow:hidden;border-color:rgba(190,166,255,.2);box-shadow:0 28px 90px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)}
+.content-panel::after{display:none}
+.loadout-card,.planet-card,.planet-modal{border-radius:22px}
+.planet-modal{overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.05)}
+.about-portrait{border-radius:22px}
+.about-portrait img{border-radius:16px}
+.education-detail{border-radius:0 18px 18px 0}
+.button-launch,.button-transmit,.header-comms,.signal-pill,.sound-toggle,.modal-close{border-radius:14px}
+.mission-entry{border-radius:14px;padding-inline:12px}
+.mission-entry:hover{padding-inline:18px}
+@media(max-width:760px){.content-panel,.contact-panel{border-radius:22px}.loadout-card,.planet-card{border-radius:18px}.mission-entry{padding-inline:9px}}
