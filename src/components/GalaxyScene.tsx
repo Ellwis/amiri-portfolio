@@ -206,29 +206,6 @@ function FlightCamera() {
 }
 
 
-function ExplorerShip() {
-  const { camera } = useThree();
-  const ship = useRef<Group>(null);
-  useFrame((state) => {
-    if (!ship.current) return;
-    ship.current.position.copy(camera.position);
-    ship.current.quaternion.copy(camera.quaternion);
-    ship.current.translateY(-1.62 + Math.sin(state.clock.elapsedTime * 0.8) * 0.025);
-    ship.current.translateZ(-4.1);
-    ship.current.rotateZ(Math.sin(state.clock.elapsedTime * 0.32) * 0.012);
-  });
-  return (
-    <group ref={ship} scale={0.42}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><coneGeometry args={[0.42, 1.45, 7]} /><meshStandardMaterial color="#b8bdcb" metalness={0.82} roughness={0.28} emissive="#252b46" /></mesh>
-      <mesh position={[0, -0.08, 0.36]}><boxGeometry args={[1.55, 0.12, 0.62]} /><meshStandardMaterial color="#747b90" metalness={0.72} roughness={0.32} /></mesh>
-      <mesh position={[0, 0.1, -0.12]}><sphereGeometry args={[0.2, 18, 18]} /><meshBasicMaterial color="#ff526e" /></mesh>
-      <mesh position={[-0.48, -0.04, 0.6]}><cylinderGeometry args={[0.075, 0.11, 0.45, 10]} /><meshBasicMaterial color="#ff244d" /></mesh>
-      <mesh position={[0.48, -0.04, 0.6]}><cylinderGeometry args={[0.075, 0.11, 0.45, 10]} /><meshBasicMaterial color="#ff244d" /></mesh>
-      <pointLight position={[0, -0.1, 0.9]} color="#ff244d" intensity={1.6} distance={3} />
-    </group>
-  );
-}
-
 function GalaxyWorld() {
   return (
     <>
@@ -240,7 +217,6 @@ function GalaxyWorld() {
       <Starfield /><GalaxyDust />
       {stops.map((stop, index) => <Planet key={stop.id} stop={stop} index={index} />)}
       <FlightCamera />
-      <ExplorerShip />
       <EffectComposer multisampling={0}><Bloom intensity={0.8} luminanceThreshold={0.2} luminanceSmoothing={0.86} mipmapBlur /><Vignette eskil={false} offset={0.16} darkness={0.82} /></EffectComposer>
     </>
   );
