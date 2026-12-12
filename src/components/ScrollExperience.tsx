@@ -23,6 +23,23 @@ export default function ScrollExperience() {
     window.addEventListener('galaxy:navigate', navigate);
     cleanups.push(() => window.removeEventListener('galaxy:navigate', navigate));
 
+    // Always begin the portfolio journey at the hero after the cinematic intro.
+    const returnToOrigin = () => {
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('galaxy:intro-complete', returnToOrigin);
+    cleanups.push(() => window.removeEventListener('galaxy:intro-complete', returnToOrigin));
+
+    // The project modal asks us to pause smooth scrolling while it is open.
+    const lockScroll = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail === true) lenis?.stop();
+      else lenis?.start();
+    };
+    window.addEventListener('galaxy:scroll-lock', lockScroll);
+    cleanups.push(() => window.removeEventListener('galaxy:scroll-lock', lockScroll));
+
     if (!reduceMotion) {
       lenis = new Lenis({ duration: 1.35, smoothWheel: true, wheelMultiplier: 0.78, touchMultiplier: 1.15 });
       tick = (time: number) => lenis?.raf(time * 1000);
@@ -33,12 +50,6 @@ export default function ScrollExperience() {
         gsap.fromTo(panel, { y: 48, autoAlpha: 0 }, {
           y: 0, autoAlpha: 1, duration: 1.05, ease: 'power3.out',
           scrollTrigger: { trigger: panel, start: 'top 82%', once: true },
-        });
-      });
-      gsap.utils.toArray<HTMLElement>('.mission-entry, .loadout-card, .planet-card').forEach((item, index) => {
-        gsap.fromTo(item, { y: 28, autoAlpha: 0 }, {
-          y: 0, autoAlpha: 1, duration: 0.72, delay: (index % 4) * 0.045, ease: 'power3.out',
-          scrollTrigger: { trigger: item, start: 'top 92%', once: true },
         });
       });
       gsap.to('.galaxy-header', {
@@ -58,7 +69,7 @@ export default function ScrollExperience() {
       window.addEventListener('pointermove', move, { passive: true });
       cleanups.push(() => window.removeEventListener('pointermove', move));
 
-      gsap.utils.toArray<HTMLElement>('.button-launch, .button-transmit, .header-comms, .contact-email, .planet-card').forEach((element) => {
+      gsap.utils.toArray<HTMLElement>('.button-launch, .button-transmit, .header-comms, .contact-email').forEach((element) => {
         const moveMagnet = (event: PointerEvent) => {
           const rect = element.getBoundingClientRect();
           const dx = event.clientX - (rect.left + rect.width / 2);
@@ -75,6 +86,20 @@ export default function ScrollExperience() {
         cleanups.push(() => {
           element.removeEventListener('pointermove', moveMagnet);
           element.removeEventListener('pointerleave', leave);
+        });
+      });
+    }
+
+    if (finePointer && !reduceMotion) {
+      // Project cards are animated by framer-motion, so they only toggle the cursor state here (no GSAP transforms).
+      gsap.utils.toArray<HTMLElement>('.planet-card').forEach((card) => {
+        const enter = () => cursor?.classList.add('is-hovering');
+        const leave = () => cursor?.classList.remove('is-hovering');
+        card.addEventListener('pointerenter', enter);
+        card.addEventListener('pointerleave', leave);
+        cleanups.push(() => {
+          card.removeEventListener('pointerenter', enter);
+          card.removeEventListener('pointerleave', leave);
         });
       });
     }

@@ -15,5 +15,5 @@
     "incremental": true
   },
   "include": ["src/**/*", ".cache/types/**/*.ts", "gatsby-*.js"],
-  "exclude": ["node_modules", "src/app"]
+  "exclude": ["node_modules"]
 }

@@ -1,5 +1,4 @@
 node_modules/
-.next/
 .cache/
 /public/
 /build/
@@ -12,9 +11,3 @@ coverage/
 *.log
 tsconfig.tsbuildinfo
 src/gatsby-types.d.ts
-# Keep the optimized profile image available to both app builds.
-!/public/
-/public/*
-!/public/images/
-/public/images/*
-!/public/images/me.webp
