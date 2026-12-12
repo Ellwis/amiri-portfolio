@@ -1,11 +1,13 @@
 'use client';
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { Float, Html, Sparkles } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Group, Vector3 } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Group, SRGBColorSpace, TextureLoader, Vector3 } from 'three';
+import { getPlanetTexturePath } from '../lib/planetAssets.mjs';
 import { getJourneyPoint } from '../lib/galaxyJourney.mjs';
+import { createSpiralGalaxyData } from '../lib/galaxyVisuals.mjs';
 
 const stops = [
   { id: 'home', label: 'ORIGIN', x: 2.8, y: 0.2, z: -5, size: 2.05, color: '#ff244d', glow: '#ff173f' },
@@ -57,6 +59,34 @@ function Starfield() {
   );
 }
 
+function SpiralGalaxy({ position, rotation = 0, tint = '#b7a5ff', seed = 1 }: { position: [number, number, number]; rotation?: number; tint?: string; seed?: number }) {
+  const group = useRef<Group>(null);
+  const geometry = useMemo(() => {
+    const data = createSpiralGalaxyData({ count: 4200, arms: 4, radius: 8.5, seed });
+    const result = new BufferGeometry();
+    result.setAttribute('position', new BufferAttribute(data.positions, 3));
+    result.setAttribute('color', new BufferAttribute(data.colors, 3));
+    return result;
+  }, [seed]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  const coreColor = useMemo(() => new Color(tint), [tint]);
+  useFrame((state, delta) => {
+    if (group.current) {
+      group.current.rotation.z += delta * 0.006;
+      group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.035 + seed) * 0.035;
+    }
+  });
+  return (
+    <group ref={group} position={position} rotation={[0.22, 0, rotation]}>
+      <points geometry={geometry}>
+        <pointsMaterial size={0.075} vertexColors transparent opacity={0.88} sizeAttenuation blending={AdditiveBlending} depthWrite={false} />
+      </points>
+      <mesh><sphereGeometry args={[0.42, 24, 24]} /><meshBasicMaterial color={coreColor} transparent opacity={0.24} blending={AdditiveBlending} depthWrite={false} /></mesh>
+      <mesh scale={1.7}><sphereGeometry args={[0.42, 24, 24]} /><meshBasicMaterial color={coreColor} transparent opacity={0.075} blending={AdditiveBlending} depthWrite={false} /></mesh>
+    </group>
+  );
+}
+
 function Nebula({ position, color, scale, speed = 0.08 }: { position: [number, number, number]; color: string; scale: [number, number, number]; speed?: number }) {
   const ref = useRef<Group>(null);
   useFrame((state) => {
@@ -77,24 +107,45 @@ function Planet({ stop, index }: { stop: (typeof stops)[number]; index: number }
   const group = useRef<Group>(null);
   const [hovered, setHovered] = useState(false);
   const targetScale = useMemo(() => new Vector3(1, 1, 1), []);
+  const surface = useLoader(TextureLoader, getPlanetTexturePath(index));
+  surface.colorSpace = SRGBColorSpace;
+  surface.anisotropy = 8;
+
   useFrame((state, delta) => {
     if (!group.current) return;
-    group.current.rotation.y += delta * (0.09 + index * 0.012);
-    group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.18 + index) * 0.06;
-    targetScale.setScalar(hovered ? 1.09 : 1);
-    group.current.scale.lerp(targetScale, 0.08);
+    group.current.rotation.y += delta * (0.035 + index * 0.004);
+    group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.09 + index) * 0.012;
+    targetScale.setScalar(hovered ? 1.035 : 1);
+    group.current.scale.lerp(targetScale, 0.06);
   });
+
   const navigate = () => window.dispatchEvent(new CustomEvent('galaxy:navigate', { detail: stop.id }));
   return (
     <group ref={group} position={[stop.x, stop.y, stop.z]} onClick={navigate} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
-      <Float speed={0.6 + index * 0.08} rotationIntensity={0.12} floatIntensity={0.2}>
-        <mesh castShadow><sphereGeometry args={[stop.size, 48, 48]} /><meshStandardMaterial color={stop.color} roughness={0.68} metalness={0.12} emissive={stop.glow} emissiveIntensity={hovered ? 1.2 : 0.48} /></mesh>
-        <mesh scale={stop.size * 1.035}><sphereGeometry args={[1, 32, 32]} /><meshBasicMaterial color={stop.glow} transparent opacity={0.07} side={2} depthWrite={false} /></mesh>
-        <mesh rotation={[Math.PI / 2.5, 0.2, index * 0.22]}><torusGeometry args={[stop.size * 1.48, stop.size * 0.018, 8, 100]} /><meshBasicMaterial color={stop.color} transparent opacity={hovered ? 0.8 : 0.34} /></mesh>
-        <mesh rotation={[Math.PI / 2.5, 0.2, index * 0.22 + 0.3]}><torusGeometry args={[stop.size * 1.68, stop.size * 0.006, 6, 100]} /><meshBasicMaterial color="#dce4ff" transparent opacity={0.2} /></mesh>
+      <Float speed={0.28 + index * 0.025} rotationIntensity={0.025} floatIntensity={0.045}>
+        <mesh castShadow receiveShadow>
+          <sphereGeometry args={[stop.size, 128, 128]} />
+          <meshStandardMaterial map={surface} roughness={0.96} metalness={0} />
+        </mesh>
+        <mesh scale={stop.size * 1.018}>
+          <sphereGeometry args={[1, 96, 96]} />
+          <shaderMaterial
+            transparent
+            blending={AdditiveBlending}
+            side={2}
+            depthWrite={false}
+            uniforms={{ atmosphereColor: { value: new Color(index === 0 ? '#8bbdff' : '#a9b9d5') }, intensity: { value: hovered ? 0.24 : 0.16 } }}
+            vertexShader={`varying vec3 vNormal; varying vec3 vViewPosition; void main(){ vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vNormal = normalize(normalMatrix * normal); vViewPosition = -mvPosition.xyz; gl_Position = projectionMatrix * mvPosition; }`}
+            fragmentShader={`uniform vec3 atmosphereColor; uniform float intensity; varying vec3 vNormal; varying vec3 vViewPosition; void main(){ vec3 viewDir = normalize(vViewPosition); float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 3.2); gl_FragColor = vec4(atmosphereColor, fresnel * intensity); }`}
+          />
+        </mesh>
+        {index === 3 && (
+          <mesh rotation={[Math.PI / 2.35, 0.12, 0.1]}>
+            <ringGeometry args={[stop.size * 1.28, stop.size * 1.92, 160]} />
+            <meshStandardMaterial color="#b9a98b" roughness={0.94} metalness={0} side={2} transparent opacity={0.62} />
+          </mesh>
+        )}
       </Float>
-      <pointLight color={stop.glow} intensity={hovered ? 5 : 2.1} distance={stop.size * 8} decay={2} />
-      <Sparkles count={index === 0 ? 50 : 22} scale={stop.size * 2.7} size={2.1} speed={0.35} color={stop.color} />
       <Html position={[0, stop.size + 0.62, 0]} center distanceFactor={11} occlude={false}><span className="planet-world-label">{stop.label}</span></Html>
     </group>
   );
@@ -103,6 +154,9 @@ function Planet({ stop, index }: { stop: (typeof stops)[number]; index: number }
 function GalaxyDust() {
   return (
     <>
+      <SpiralGalaxy position={[-7, 3, -25]} rotation={0.28} tint="#b8a4ff" seed={11} />
+      <SpiralGalaxy position={[7, -3, -57]} rotation={-0.42} tint="#ff9bc4" seed={23} />
+      <SpiralGalaxy position={[-6, 2, -86]} rotation={0.68} tint="#91baff" seed={37} />
       <Nebula position={[-10, 4, -20]} color="#6536b8" scale={[14, 5, 8]} />
       <Nebula position={[10, -5, -42]} color="#b51d59" scale={[12, 6, 9]} speed={0.06} />
       <Nebula position={[-9, 2, -69]} color="#1e5bba" scale={[15, 5, 9]} speed={0.05} />
@@ -180,8 +234,9 @@ function GalaxyWorld() {
     <>
       <color attach="background" args={['#03030a']} />
       <fog attach="fog" args={['#03030a', 32, 145]} />
-      <ambientLight intensity={0.48} />
-      <pointLight position={[0, 4, 8]} intensity={3.5} color="#ff496b" distance={34} />
+      <ambientLight intensity={0.16} />
+      <directionalLight position={[18, 12, 10]} intensity={3.4} color="#fff1df" />
+      <directionalLight position={[-12, -5, -18]} intensity={0.22} color="#7187c8" />
       <Starfield /><GalaxyDust />
       {stops.map((stop, index) => <Planet key={stop.id} stop={stop} index={index} />)}
       <FlightCamera />
